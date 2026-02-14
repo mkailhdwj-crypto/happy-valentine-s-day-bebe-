@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef, #ffecd2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+        h1 {
+            color: #e91e63;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        .buttons {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        #yes-btn {
+            background: #4caf50;
+            color: white;
+        }
+        #yes-btn:hover {
+            background: #45a049;
+            transform: scale(1.1);
+        }
+        #sure-btn {
+            background: #f44336;
+            color: white;
+            position: relative;
+        }
+        #sure-btn:hover {
+            transform: scale(1.1);
+        }
+        .message {
+            display: none;
+            margin-top: 20px;
+            font-size: 1.5em;
+            color: #e91e63;
+        }
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .heart {
+            position: absolute;
+            color: #ff4081;
+            font-size: 2em;
+            animation: fall 3s linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-100vh) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Will You Be My Valentine? 💖</h1>
+        <div class="buttons">
+            <button id="yes-btn">YES</button>
+            <button id="sure-btn">ARE YOU SURE?</button>
+        </div>
+        <div id="message" class="message"></div>
+        <div class="hearts" id="hearts"></div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yes-btn');
+        const sureBtn = document.getElementById('sure-btn');
+        const message = document.getElementById('message');
+        const hearts = document.getElementById('hearts');
+
+        // Fungsi untuk membuat hati jatuh
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            hearts.appendChild(heart);
+            setTimeout(() => heart.remove(), 3000);
+        }
+
+        // Event untuk tombol YES
+        yesBtn.addEventListener('click', () => {
+            message.textContent = "Yay! I love you! 💕 Let's celebrate!";
+            message.style.display = 'block';
+            // Buat hati jatuh
+            for (let i = 0; i < 10; i++) {
+                setTimeout(createHeart, i * 200);
+            }
+        });
+
+        // Event untuk tombol ARE YOU SURE (prank: tombol bergerak)
+        sureBtn.addEventListener('mouseover', () => {
+            const container = document.querySelector('.container');
+            const maxX = container.offsetWidth - sureBtn.offsetWidth;
+            const maxY = container.offsetHeight - sureBtn.offsetHeight;
+            const x = Math.random() * maxX;
+            const y = Math.random() * maxY;
+            sureBtn.style.position = 'absolute';
+            sureBtn.style.left = x + 'px';
+            sureBtn.style.top = y + 'px';
+        });
+
+        sureBtn.addEventListener('click', () => {
+            message.textContent = "Haha, gotcha! Try again! 😜";
+            message.style.display = 'block';
+            // Reset posisi tombol
+            sureBtn.style.position = 'static';
+        });
+    </script>
+</body>
+</html>
